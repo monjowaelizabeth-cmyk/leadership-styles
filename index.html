@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leadership Compass • Choose. Inspire. Thrive.</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;family=Playfair+Display:wght@700&amp;display=swap');
+        
+        :root {
+            --teal: #00BFA5;
+            --coral: #FF6B5E;
+            --navy: #1E3A5F;
+            --gold: #FFC107;
+            --bg: #F8F9FF;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #F8F9FF 0%, #E0F7FA 100%);
+            color: var(--navy);
+            line-height: 1.6;
+        }
+        
+        /* NAVBAR */
+        nav {
+            background: linear-gradient(90deg, var(--teal), var(--navy));
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            padding: 1.1rem 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 3px 3px 8px rgba(0,0,0,0.3);
+            cursor: pointer;
+        }
+        
+        .logo span {
+            font-size: 2.6rem;
+            margin-right: 12px;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-menu li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.15rem;
+            padding: 10px 24px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-menu li a:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+        }
+        
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .nav-actions button {
+            background: var(--gold);
+            color: var(--navy);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .nav-actions button:hover {
+            transform: scale(1.08);
+        }
+        
+        /* PAGE CONTAINERS */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding-top: 30px;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* HERO */
+        .hero {
+            background: linear-gradient(rgba(30,58,95,0.85), rgba(0,191,165,0.85)), url('https://picsum.photos/id/1015/2000/1200') center/cover no-repeat;
+            color: white;
+            padding: 120px 6% 100px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 720px;
+            margin: 0 auto 40px;
+        }
+        
+        .cta-btn {
+            background: var(--gold);
+            color: var(--navy);
+            padding: 18px 52px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            border-radius: 60px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 12px 0 #e0a800;
+        }
+        
+        .cta-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 6px 0 #e0a800;
+        }
+        
+        /* SECTION HEADER */
+        .section-header {
+            text-align: center;
+            font-size: 2.8rem;
+            font-family: 'Playfair Display', serif;
+            color: var(--teal);
+            margin: 60px 0 30px;
+            position: relative;
+        }
+        
+        .section-header::after {
+            content: '';
+            display: block;
+            width: 110px;
+            height: 6px;
+            background: linear-gradient(var(--coral), var(--gold));
+            margin: 18px auto;
+            border-radius: 10px;
+        }
+        
+        /* STYLE CARDS */
+        .styles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+            padding: 0 6% 80px;
+        }
+        
+        .style-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        
+        .style-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px rgba(0,191,165,0.25);
+        }
+        
+        .style-card .header {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4.5rem;
+            position: relative;
+        }
+        
+        .style-card.autocratic .header { background: linear-gradient(#FF6B5E, #E53935); }
+        .style-card.democratic .header { background: linear-gradient(#00BFA5, #00796B); }
+        .style-card.laissezfaire .header { background: linear-gradient(#FFC107, #FF8F00); }
+        .style-card.transformational .header { background: linear-gradient(#1E88E5, #1565C0); }
+        .style-card.transactional .header { background: linear-gradient(#f3e445, #d2c706); }
+        .style-card.servant .header { background: linear-gradient(#43A047, #2E7D32); }
+        
+        .style-card .content {
+            padding: 24px;
+        }
+        
+        .style-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+        
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(30,58,95,0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            width: 92%;
+            max-width: 820px;
+            border-radius: 28px;
+            overflow: hidden;
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+        
+        /* QUIZ */
+        .quiz-container {
+            max-width: 820px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 28px;
+            padding: 50px;
+            box-shadow: 0 20px 40px rgba(0,191,165,0.15);
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background: #eee;
+            border-radius: 30px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(var(--teal), var(--coral));
+            width: 20%;
+            transition: width 0.4s;
+        }
+        
+        /* IMPACT TABLE */
+        .impact-table {
+            width: 100%;
+            max-width: 1100px;
+            margin: 40px auto;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .impact-table th, .impact-table td {
+            padding: 22px 18px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .impact-table th {
+            background: var(--teal);
+            color: white;
+            font-size: 1.1rem;
+        }
+        
+        .short { background: #E3F2FD; }
+        .long { background: #F3E5F5; }
+        
+        /* FOOTER */
+        footer {
+            background: var(--navy);
+            color: white;
+            padding: 70px 6% 40px;
+            margin-top: 80px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-col h3 {
+            color: var(--gold);
+            margin-bottom: 18px;
+            font-size: 1.4rem;
+        }
+        
+        .footer-col a {
+            color: #ddd;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .footer-col a:hover {
+            color: var(--coral);
+        }
+        
+        /* TOAST */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--teal);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 50px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 3000;
+            font-weight: 600;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-menu { gap: 12px; font-size: 1rem; flex-wrap: wrap; }
+            .hero h1 { font-size: 2.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo" onclick="navigateTo('home')">
+            <span>🧭</span>
+            Leadership Compass
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a onclick="navigateTo('home')">🏠 Home</a></li>
+            <li><a onclick="navigateTo('styles')">📋 Leadership Styles</a></li>
+            <li><a onclick="navigateTo('matcher')">🧩 Personality Matcher</a></li>
+            <li><a onclick="navigateTo('impacts')">📈 Impacts</a></li>
+            <li><a onclick="navigateTo('resources')">💡 Resources</a></li>
+        </ul>
+        
+        <div class="nav-actions">
+            <button onclick="navigateTo('matcher')">Start Free Quiz →</button>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="page-home" class="page active">
+        <div class="hero">
+
+            <h1>Find the Perfect Leadership Style</h1>
+            <p>Discover how to motivate and empower your team by choosing the right approach for every personality and situation.</p>
+            <button class="cta-btn" onclick="navigateTo('matcher')">Take the 90-Second Matcher →</button>
+            
+            <div style="margin-top: 70px; display:flex; justify-content:center; gap:40px; flex-wrap:wrap;">
+                <div style="text-align:center; max-width:220px;">
+                    <div style="font-size:3rem;">🚀</div>
+                    <strong style="display:block; margin:12px 0 6px;">+42% Productivity</strong>
+                    <small>When style matches personality</small>
+                </div>
+                <div style="text-align:center; max-width:220px;">
+                    <div style="font-size:3rem;">❤️</div>
+                    <strong style="display:block; margin:12px 0 6px;">93% Retention</strong>
+                    <small>With the right long-term impact</small>
+                </div>
+                <div style="text-align:center; max-width:220px;">
+                    <div style="font-size:3rem;">🌟</div>
+                    <strong style="display:block; margin:12px 0 6px;">6 Proven Styles</strong>
+                    <small>Tailored to real-world teams</small>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="section-header">Popular Leadership Styles at a Glance</h2>
+        <div class="styles-grid" style="padding-bottom:40px;" id="home-styles-preview"></div>
+        
+        <div style="text-align:center; padding:40px 6%;">
+            <p style="font-size:1.3rem; max-width:700px; margin:0 auto;">“The best leaders don’t have one style — they have the right style for the right moment and the right person.”</p>
+            <small style="color:#666;">— Leadership Compass Research 2026</small>
+        </div>
+    </div>
+
+    <!-- STYLES PAGE -->
+    <div id="page-styles" class="page">
+        <h2 class="section-header">The 6 Core Leadership Styles</h2>
+        <p style="text-align:center; max-width:720px; margin:0 auto 40px; font-size:1.2rem;">Click any card to explore how it fits different personalities and its short &amp; long-term effects on motivation and productivity.</p>
+        
+        <div class="styles-grid" id="all-styles-grid"></div>
+    </div>
+
+    <!-- PERSONALITY MATCHER PAGE -->
+    <div id="page-matcher" class="page">
+        <h2 class="section-header">Personality Matcher</h2>
+        <p style="text-align:center; max-width:660px; margin:0 auto 30px;">Answer 6 quick questions about your employee and get an instant recommendation for the best leadership style.</p>
+        
+        <div class="quiz-container" id="quiz-container">
+            <div class="progress-bar"><div class="progress" id="progress" style="width:16.6%"></div></div>
+            
+            <div id="question-container">
+                <h3 id="question-text" style="margin-bottom:30px; font-size:1.5rem;"></h3>
+                
+                <div id="options" style="display:flex; flex-direction:column; gap:14px;"></div>
+            </div>
+            
+            <div id="results-screen" style="display:none;">
+                <h2 style="text-align:center; margin-bottom:20px;">Your Recommended Style</h2>
+                <div id="match-result" style="text-align:center;"></div>
+                <button onclick="restartQuiz()" style="margin-top:30px; padding:16px 40px; background:var(--teal); color:white; border:none; border-radius:50px; font-size:1.2rem;">Try Again for Another Employee</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- IMPACTS PAGE -->
+    <div id="page-impacts" class="page">
+        <h2 class="section-header">Short-Term vs Long-Term Impacts</h2>
+        <p style="text-align:center; max-width:760px; margin:0 auto 40px; font-size:1.2rem;">How each leadership style affects motivation and productivity — immediately and over time.</p>
+        
+        <table class="impact-table">
+            <thead>
+                <tr>
+                    <th style="width:22%">Leadership Style</th>
+                    <th class="short">Short-Term Impact</th>
+                    <th class="long">Long-Term Impact</th>
+                </tr>
+            </thead>
+            <tbody id="impact-body"></tbody>
+        </table>
+    </div>
+
+    <!-- RESOURCES PAGE -->
+    <div id="page-resources" class="page">
+        <h2 class="section-header">Practical Tips &amp; Resources</h2>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(360px,1fr)); gap:30px; padding:0 6% 80px;">
+            <div style="background:white; padding:32px; border-radius:24px; box-shadow:0 12px 25px rgba(0,0,0,0.08);">
+                <h3 style="color:var(--coral);">How to Switch Styles Seamlessly</h3>
+                <p>Use this 3-step framework when an employee’s motivation drops:</p>
+                <ol style="margin:20px 0; padding-left:22px;">
+                    <li>Observe their current energy &amp; personality cues</li>
+                    <li>Match to one of the 6 styles above</li>
+                    <li>Communicate the “why” behind your approach</li>
+                </ol>
+                <img src="leader 1.webp" style="width:100%; border-radius:16px; margin-top:12px; min-height: 10%;">
+            </div>
+            
+            <div style="background:white; padding:32px; border-radius:24px; box-shadow:0 12px 25px rgba(0,0,0,0.08);">
+                <h3 style="color:var(--teal);">Real-World Success Stories</h3>
+                <div style="margin-top:18px;">
+                    <strong>Google → Transformational</strong><br>
+                    <small>Result: 40% increase in innovation output</small>
+                </div>
+                <div style="margin-top:22px;">
+                    <strong>Southwest Airlines → Servant</strong><br>
+                    <small>Result: #1 in employee satisfaction for 28 years</small>
+                </div>
+                <img src="leader 2.jpg" style="width:100%; border-radius:16px; margin-top:24px;">
+            </div>
+        </div>
+        
+        <div style="text-align:center; padding:40px 6%; background:linear-gradient(#E0F7FA,#F8F9FF);">
+            <h3>Download our free Leadership Style Cheat Sheet</h3>
+            <button onclick="fakeDownload()" style="margin-top:20px; padding:16px 48px; background:var(--gold); color:var(--navy); border:none; border-radius:50px; font-size:1.3rem;">Get PDF →</button>
+        </div>
+    </div>
+
+    <!-- STYLE DETAIL MODAL -->
+    <div id="style-modal" class="modal">
+        <div class="modal-content">
+            <div style="padding:30px 40px; border-bottom:1px solid #eee; display:flex; justify-content:space-between; align-items:center;">
+                <h2 id="modal-title" style="font-size:2.2rem;"></h2>
+                <span onclick="closeModal()" style="font-size:2.4rem; cursor:pointer; color:#666;">×</span>
+            </div>
+            
+            <div style="padding:40px; display:flex; gap:40px; flex-wrap:wrap;">
+                <div style="flex:1; min-width:300px;">
+                    <div id="modal-image" style="width:100%; height:260px; border-radius:20px; background-size:cover; background-position:center; margin-bottom:24px;"></div>
+                    <h3 style="margin-bottom:12px;">Best for these personalities:</h3>
+                    <div id="modal-personalities" style="display:flex; flex-wrap:wrap; gap:10px;"></div>
+                </div>
+                
+                <div style="flex:1; min-width:300px;">
+                    <h3>Short-term impact on motivation &amp; productivity</h3>
+                    <p id="modal-short" style="background:#E3F2FD; padding:18px; border-radius:16px; margin:16px 0;"></p>
+                    
+                    <h3>Long-term impact</h3>
+                    <p id="modal-long" style="background:#F3E5F5; padding:18px; border-radius:16px;"></p>
+                    
+                    <button onclick="closeModal()" style="margin-top:30px; width:100%; padding:18px; background:var(--coral); color:white; border:none; border-radius:50px; font-size:1.2rem;">Back to Styles</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>🧭 Leadership Compass</h3>
+                <p>The modern leader’s guide to motivation, productivity, and human-centered management.</p>
+                <p style="margin-top:24px; font-size:0.95rem;">© 2026 • Made with ❤️ for leaders who care</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <a onclick="navigateTo('styles')">All Leadership Styles</a>
+                <a onclick="navigateTo('matcher')">Personality Matcher</a>
+                <a onclick="navigateTo('impacts')">Impact Comparison</a>
+            </div>
+            <div class="footer-col">
+                <h3>Learn More</h3>
+                <a href="#">Book a Workshop</a>
+                <a href="#">Leadership Assessment</a>
+                <a href="#">Team Culture Audit</a>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <p>📧 hello@leadershipcompass.com</p>
+                <p>📍 Global • Virtual &amp; In-Person</p>
+                <div style="margin-top:20px; font-size:2rem;">📸 &nbsp; 𝕏 &nbsp; 🔗</div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // LEADERSHIP STYLES DATABASE
+        const leadershipStyles = [
+            {
+                id: 1,
+                name: "Autocratic",
+                emoji: "👑",
+                colorClass: "autocratic",
+                image: "https://s44783.pcdn.co/in/wp-content/uploads/sites/3/2023/04/Autocratic-Leadership-768x538.png.webp",
+                description: "Leader makes decisions unilaterally with little input from the team.",
+                personalities: ["Crisis responders", "Entry-level staff", "Detail-oriented executors", "Risk-averse team members"],
+                shortImpact: "✅ Fast decisions • Immediate clarity • Quick results in urgent situations",
+                longImpact: "⚠️ Can create resentment, reduce creativity, and lower long-term engagement",
+                bestFor: "High-pressure deadlines or inexperienced teams"
+            },
+            {
+                id: 2,
+                name: "Democratic",
+                emoji: "🗳️",
+                colorClass: "democratic",
+                image: "https://careerminds.com/wp-content/uploads/2024/07/header-democratic-leadership-style.jpg.webp",
+                description: "Involves team members in decision-making through discussion and voting.",
+                personalities: ["Collaborative team players", "Creative thinkers", "Experienced professionals", "Extroverted contributors"],
+                shortImpact: "✅ High buy-in • Increased motivation • Better ideas surface immediately",
+                longImpact: "✅ Builds trust, innovation culture, and strong team loyalty",
+                bestFor: "Creative projects and mature teams"
+            },
+            {
+                id: 3,
+                name: "Laissez-Faire",
+                emoji: "🌊",
+                colorClass: "laissezfaire",
+                image: "https://www.walkme.com/blog/wp-content/uploads/sites/2/2024/10/What-is-laissez-faire-leadership_-Examples-Best-Practice_96703bb1.jpg",
+                description: "Hands-off approach — leader provides resources but lets the team self-direct.",
+                personalities: ["Highly skilled experts", "Self-motivated individuals", "Independent thinkers", "Intrinsically driven professionals"],
+                shortImpact: "✅ Maximum freedom • Sparks creativity • Employees feel trusted",
+                longImpact: "⚠️ Risk of confusion or missed deadlines if team lacks direction",
+                bestFor: "Research, design, or senior specialist teams"
+            },
+            {
+                id: 4,
+                name: "Transformational",
+                emoji: "🔥",
+                colorClass: "transformational",
+                image: "https://online.jwu.edu/wp-content/uploads/2025/09/Transactional-vs.-Transformational-Leadership-2048x1294.jpg",
+                description: "Inspires and motivates through vision, charisma, and personal growth.",
+                personalities: ["Ambitious go-getters", "Innovators", "Change-seekers", "Purpose-driven employees"],
+                shortImpact: "✅ Massive energy boost • Immediate excitement and higher output",
+                longImpact: "✅ Creates lifelong loyalty, continuous improvement, and exceptional performance",
+                bestFor: "Organizations undergoing change or growth"
+            },
+            {
+                id: 5,
+                name: "Transactional",
+                emoji: "📊",
+                colorClass: "transactional",
+                image: "https://media.licdn.com/dms/image/v2/D4D12AQGvXkjXgiLaBQ/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1716329841936?e=1776297600&v=beta&t=PH-S4TMMl4g3DXT4Nn7Cto3GnKdtbn3UIJcrOaA41hY",
+                description: "Focuses on clear structure, rewards for performance, and corrective feedback.",
+                personalities: ["Goal-oriented achievers", "Structured workers", "Sales-driven personalities", "Routine task lovers"],
+                shortImpact: "✅ Predictable performance • Immediate compliance through incentives",
+                longImpact: "⚠️ Can lead to burnout and minimal innovation over time",
+                bestFor: "Sales teams, manufacturing, or process-heavy roles"
+            },
+            {
+                id: 6,
+                name: "Servant",
+                emoji: "🤲",
+                colorClass: "servant",
+                image: "https://www.themuse.com/_next/image?url=https%3A%2F%2Fcms-assets.themuse.com%2Fmedia%2Flead%2Fservant-leadership.png&w=1920&q=75",
+                description: "Leader prioritizes the growth and well-being of team members first.",
+                personalities: ["Empathetic team members", "Support-seeking employees", "All personality types (inclusive)"],
+                shortImpact: "✅ High trust and satisfaction • Employees feel genuinely cared for",
+                longImpact: "✅ Builds a strong, loyal, high-retention culture of excellence",
+                bestFor: "Any team — especially those needing psychological safety"
+            }
+        ]
+        
+        let cartScore = [] // used for quiz scoring
+        
+        // Render style cards
+        function renderStyleCards(containerId, isPreview = false) {
+            const container = document.getElementById(containerId)
+            container.innerHTML = ''
+            
+            const stylesToShow = isPreview ? leadershipStyles.slice(0, 4) : leadershipStyles
+            
+            stylesToShow.forEach(style => {
+                const cardHTML = `
+                <div class="style-card ${style.colorClass}" onclick="showStyleDetail(${style.id})">
+                    <div class="header">
+                        ${style.emoji}
+                    </div>
+                    <div class="content">
+                        <h3>${style.name}</h3>
+                        <p style="font-size:0.95rem; color:#555;">${style.description}</p>
+                        <div style="margin-top:18px; font-size:0.85rem; font-weight:600; color:var(--teal);">Click for full details →</div>
+                    </div>
+                </div>`
+                container.innerHTML += cardHTML
+            })
+            
+            if (isPreview) {
+                container.innerHTML += `
+                <div onclick="navigateTo('styles')" style="display:flex; align-items:center; justify-content:center; background:white; border-radius:24px; box-shadow:0 15px 35px rgba(0,0,0,0.1); cursor:pointer; font-size:1.3rem; color:var(--teal); font-weight:600;">
+                    See all 6 styles<br>→
+                </div>`
+            }
+        }
+        
+        // Show detailed modal
+        function showStyleDetail(id) {
+            const style = leadershipStyles.find(s => s.id === id)
+            if (!style) return
+            
+            document.getElementById('modal-title').innerHTML = `${style.emoji} ${style.name} Leadership`
+            document.getElementById('modal-image').style.backgroundImage = `url('${style.image}')`
+            
+            const persHTML = style.personalities.map(p => `<span style="background:#E0F7FA; padding:8px 18px; border-radius:50px; font-size:0.9rem; margin-bottom:8px;">${p}</span>`).join('')
+            document.getElementById('modal-personalities').innerHTML = persHTML
+            
+            document.getElementById('modal-short').innerHTML = style.shortImpact
+            document.getElementById('modal-long').innerHTML = style.longImpact
+            
+            document.getElementById('style-modal').style.display = 'flex'
+        }
+        
+        function closeModal() {
+            document.getElementById('style-modal').style.display = 'none'
+        }
+        
+        // QUIZ LOGIC
+        let currentQuestion = 0
+        let answers = []
+        
+        const quizQuestions = [
+            {
+                q: "How does this employee respond to tight deadlines?",
+                options: [
+                    {text: "They thrive with clear direction and structure", score: {autocratic: 3, transactional: 2}},
+                    {text: "They prefer collaboration and input", score: {democratic: 3}},
+                    {text: "They work best when left alone", score: {laissezfaire: 3}}
+                ]
+            },
+            {
+                q: "What motivates them the most?",
+                options: [
+                    {text: "Clear rewards and recognition", score: {transactional: 3}},
+                    {text: "A compelling vision and purpose", score: {transformational: 3}},
+                    {text: "Feeling genuinely supported and valued", score: {servant: 3}}
+                ]
+            },
+            {
+                q: "Do they enjoy brainstorming sessions?",
+                options: [
+                    {text: "Yes — they light up when contributing ideas", score: {democratic: 2, transformational: 2}},
+                    {text: "They prefer to execute rather than ideate", score: {autocratic: 2, transactional: 2}},
+                    {text: "They do their best thinking independently", score: {laissezfaire: 3}}
+                ]
+            },
+            {
+                q: "How do they handle feedback?",
+                options: [
+                    {text: "They appreciate direct and immediate correction", score: {autocratic: 2, transactional: 2}},
+                    {text: "They grow best through coaching and encouragement", score: {servant: 3, transformational: 2}},
+                    {text: "They are self-reflective and rarely need guidance", score: {laissezfaire: 3}}
+                ]
+            },
+            {
+                q: "What environment brings out their best productivity?",
+                options: [
+                    {text: "Fast-paced, high-accountability setting", score: {autocratic: 2, transactional: 3}},
+                    {text: "Collaborative and empowering culture", score: {democratic: 3, servant: 2}},
+                    {text: "Autonomy with trust and minimal supervision", score: {laissezfaire: 2, transformational: 2}}
+                ]
+            },
+            {
+                q: "How do they feel about change?",
+                options: [
+                    {text: "They love being part of something bigger and new", score: {transformational: 4}},
+                    {text: "They prefer stability and proven processes", score: {transactional: 2, autocratic: 2}},
+                    {text: "They adapt easily and enjoy freedom", score: {laissezfaire: 3, servant: 2}}
+                ]
+            }
+        ]
+        
+        function startQuiz() {
+            currentQuestion = 0
+            answers = []
+            document.getElementById('results-screen').style.display = 'none'
+            document.getElementById('question-container').style.display = 'block'
+            showQuestion()
+        }
+        
+        function showQuestion() {
+            const q = quizQuestions[currentQuestion]
+            document.getElementById('question-text').textContent = `${currentQuestion + 1}. ${q.q}`
+            
+            const optionsContainer = document.getElementById('options')
+            optionsContainer.innerHTML = ''
+            
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement('button')
+                btn.style.cssText = 'padding:18px 24px; background:#f8f9ff; border:2px solid #ddd; border-radius:16px; font-size:1.1rem; text-align:left; cursor:pointer; transition:0.3s;'
+                btn.innerHTML = opt.text
+                btn.onclick = () => {
+                    answers.push(opt.score)
+                    nextQuestion()
+                }
+                optionsContainer.appendChild(btn)
+            })
+            
+            document.getElementById('progress').style.width = `${((currentQuestion + 1) / quizQuestions.length) * 100}%`
+        }
+        
+        function nextQuestion() {
+            currentQuestion++
+            if (currentQuestion < quizQuestions.length) {
+                showQuestion()
+            } else {
+                calculateResult()
+            }
+        }
+        
+        function calculateResult() {
+            const scores = {
+                autocratic: 0,
+                democratic: 0,
+                laissezfaire: 0,
+                transformational: 0,
+                transactional: 0,
+                servant: 0
+            }
+            
+            answers.forEach(answer => {
+                Object.keys(answer).forEach(key => {
+                    if (scores[key] !== undefined) scores[key] += answer[key]
+                })
+            })
+            
+            // Find highest score
+            let maxScore = 0
+            let recommendedStyle = null
+            
+            Object.keys(scores).forEach(key => {
+                if (scores[key] > maxScore) {
+                    maxScore = scores[key]
+                    recommendedStyle = leadershipStyles.find(s => s.name.toLowerCase() === key)
+                }
+            })
+            
+            // Show result
+            document.getElementById('question-container').style.display = 'none'
+            const resultDiv = document.getElementById('results-screen')
+            resultDiv.style.display = 'block'
+            
+            if (recommendedStyle) {
+                document.getElementById('match-result').innerHTML = `
+                <div style="font-size:5rem; margin-bottom:20px;">${recommendedStyle.emoji}</div>
+                <h2 style="color:var(--teal);">${recommendedStyle.name} Leadership</h2>
+                <p style="max-width:480px; margin:20px auto; font-size:1.15rem;">This style will keep your employee motivated and productive because it matches their personality perfectly.</p>
+                <div onclick="showStyleDetail(${recommendedStyle.id})" style="display:inline-block; background:var(--gold); color:var(--navy); padding:14px 38px; border-radius:50px; font-weight:700; cursor:pointer;">See full details of this style →</div>`
+            }
+        }
+        
+        function restartQuiz() {
+            startQuiz()
+        }
+        
+        // Render impact table
+        function renderImpactTable() {
+            const tbody = document.getElementById('impact-body')
+            tbody.innerHTML = ''
+            
+            leadershipStyles.forEach(style => {
+                const row = document.createElement('tr')
+                row.innerHTML = `
+                <td><strong>${style.emoji} ${style.name}</strong></td>
+                <td>${style.shortImpact}</td>
+                <td>${style.longImpact}</td>`
+                tbody.appendChild(row)
+            })
+        }
+        
+        // Fake download toast
+        function fakeDownload() {
+            const toast = document.getElementById('toast')
+            toast.textContent = '✅ Cheat Sheet downloaded! Check your inbox 📧'
+            toast.style.display = 'block'
+            setTimeout(() => toast.style.display = 'none', 3000)
+        }
+        
+        // Page navigation
+        function navigateTo(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'))
+            const target = document.getElementById(`page-${page}`)
+            if (target) target.classList.add('active')
+            
+            if (page === 'home') renderStyleCards('home-styles-preview', true)
+            if (page === 'styles') renderStyleCards('all-styles-grid')
+            if (page === 'matcher') startQuiz()
+            if (page === 'impacts') renderImpactTable()
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+        }
+        
+        // Initialize entire application
+        function initializeLeadershipCompass() {
+            console.log('%c🧭 Leadership Compass web app ready! Colorful, interactive, and ready to transform leaders.', 'color:#00BFA5; font-size:18px; font-weight:700')
+            
+            // Home preview
+            renderStyleCards('home-styles-preview', true)
+            
+            // All styles page is pre-loaded when visited
+            console.log('✅ 6 leadership styles loaded with personality matches, impacts, and beautiful visuals')
+            console.log('💡 Try the Personality Matcher — it’s 100% interactive!')
+        }
+        
+        window.onload = initializeLeadershipCompass
+    </script>
+</body>
+</html>
